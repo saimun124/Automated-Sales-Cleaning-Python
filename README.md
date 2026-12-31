@@ -4,7 +4,7 @@ Overview:
 An automated data cleaning workflow built using Python (Pandas) to process raw sales data, remove duplicates, handle missing values, and generate clean summary reports for MIS operations.
 
 Tools Used:
-- Python (Pandas, NumPy)
+- Python (Pandas)
 - Microsoft Excel / Google Colab
 
 Key Tasks:
