@@ -1,6 +1,6 @@
 import pandas as pd
 
-df = pd.read_excel("Project1_Raw_Messy_Sales.xlsx")
+df = pd.read_excel("Raw_Messy_Sales.xlsx")
 
 df = df.drop_duplicates(subset=["Order_ID"]).copy()
 
@@ -25,7 +25,7 @@ prod_summary = df.groupby(["Category", "Product"], as_index=False).agg(
     Total_Profit=("Total_Profit", "sum")
 ).sort_values("Total_Revenue", ascending=False)
 
-with pd.ExcelWriter("Project1_Clean_Sales_Report.xlsx", engine="openpyxl") as writer:
+with pd.ExcelWriter("Clean_Sales_Report.xlsx", engine="openpyxl") as writer:
     df.to_excel(writer, sheet_name="Clean_Data", index=False)
     reg_summary.to_excel(writer, sheet_name="Regional_Summary", index=False)
     prod_summary.to_excel(writer, sheet_name="Top_Products", index=False)
