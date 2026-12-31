@@ -1,31 +1,29 @@
-import pandas as pd
+# Automated Sales Data Cleaning and Reporting
 
-df = pd.read_excel("Raw_Messy_Sales.xlsx")
+## Overview
+This Python script automates the cleaning, transformation, and reporting of messy sales data. It reads raw Excel records, fixes formatting issues, calculates financial metrics, and exports a structured multi-sheet Excel report.
 
-df = df.drop_duplicates(subset=["Order_ID"]).copy()
+## Key Features
+1. Deduplication: Removes duplicate order records based on Order_ID.
+2. Data Standardization: Trims extra spaces and standardizes Region names to title case.
+3. Date Processing: Parses mixed date formats into standard dates and extracts the YYYY-MM Month period.
+4. Missing Value Handling: Fills missing Quantity values with 1 and converts them to integers.
+5. Metric Calculation: Computes Total_Revenue and Total_Profit for each transaction.
+6. Automated Summaries: Generates region-wise and product-wise performance tables sorted by total revenue.
+7. Multi-Sheet Export: Saves Clean_Data, Regional_Summary, and Top_Products into a single Excel workbook.
 
-df["Region"] = df["Region"].astype(str).str.strip().str.title()
-df["Order_Date"] = pd.to_datetime(df["Order_Date"], format="mixed", dayfirst=True)
-df["Month"] = df["Order_Date"].dt.to_period("M").astype(str)
+## Tools Used
+- Python
+- pandas
+- openpyxl
 
-df["Quantity"] = df["Quantity"].fillna(1).astype(int)
-df["Total_Revenue"] = df["Quantity"] * df["Unit_Price"]
-df["Total_Profit"] = df["Quantity"] * (df["Unit_Price"] - df["Unit_Cost"])
+## Files in This Repository
+- Raw_Messy_Sales.xlsx: Input file containing uncleaned sales records.
+- Project_script.py: Python script for automated data cleaning and aggregation.
+- Clean_Sales_Report.xlsx: Output Excel report with three organized sheets.
+- README.md: Project documentation.
 
-reg_summary = df.groupby("Region", as_index=False).agg(
-    Total_Orders=("Order_ID", "count"),
-    Units_Sold=("Quantity", "sum"),
-    Total_Revenue=("Total_Revenue", "sum"),
-    Total_Profit=("Total_Profit", "sum")
-).sort_values("Total_Revenue", ascending=False)
-
-prod_summary = df.groupby(["Category", "Product"], as_index=False).agg(
-    Units_Sold=("Quantity", "sum"),
-    Total_Revenue=("Total_Revenue", "sum"),
-    Total_Profit=("Total_Profit", "sum")
-).sort_values("Total_Revenue", ascending=False)
-
-with pd.ExcelWriter("Clean_Sales_Report.xlsx", engine="openpyxl") as writer:
-    df.to_excel(writer, sheet_name="Clean_Data", index=False)
-    reg_summary.to_excel(writer, sheet_name="Regional_Summary", index=False)
-    prod_summary.to_excel(writer, sheet_name="Top_Products", index=False)
+## How to Run
+1. Install required libraries using pip install pandas openpyxl.
+2. Place Raw_Messy_Sales.xlsx and Project_script.py in the same folder.
+3. Run python Project_script.py to generate Clean_Sales_Report.xlsx.
